@@ -343,7 +343,7 @@
 </div>
 
 <script>
-const APP_VERSION = '20261123T160000Z';
+const APP_VERSION = '20261130T163500Z';
 const catColor = {
   plan:'var(--violet)', build:'var(--amber)', team:'var(--teal)',
   content:'var(--coral)', admin:'var(--slate)', open:'var(--green)',
@@ -400,9 +400,9 @@ const THURSDAY_BLOCKS = [
   {t:'🛠️ BUILD | Slides', s:'10:15', dur:60, cat:'build'},
   {t:'PREP | Weekend', s:'11:15', dur:90, cat:'build'},
   {t:'ADMIN | PCO', s:'12:45', dur:15, cat:'admin', pco:true},
-  {t:'Team Time', s:'13:15', dur:60, cat:'org', central:true},
-  {t:'Walk Through', s:'14:15', dur:60, cat:'org', central:true},
-  {t:'BW/MA 1:1', s:'15:15', dur:45, cat:'org'},
+  {t:'Team Time', s:'13:00', dur:60, cat:'org', central:true},
+  {t:'Walk Through', s:'14:00', dur:60, cat:'org', central:true},
+  {t:'BW/MA 1:1', s:'15:00', dur:60, cat:'org'},
 ];
 const SATURDAY_BLOCKS = [
   {t:'REHEARSAL | SAT', s:'15:30', dur:75, cat:'build'},
@@ -422,6 +422,27 @@ const SUNDAY_BLOCKS = [
 // One-off, non-recurring confirmed meetings, keyed by date "YYYY-MM-DD".
 // These get merged into that specific day's block list, sorted by start time.
 const ONEOFF_BLOCKS = {
+  '2026-12-03': [
+    {t:'Backyard Nights (Krysten preaching, LC Overland Park)', s:'19:00', dur:155, cat:'org', central:true},
+  ],
+  '2026-12-05': [
+    {t:'Saturday Call Time', s:'15:30', dur:15, cat:'org', central:true},
+    {t:'*Saturday One Huddle* Everyone!', s:'16:30', dur:15, cat:'org', central:true},
+  ],
+  '2026-12-06': [
+    {t:'Sunday Call Time 7:15', s:'07:15', dur:15, cat:'org', central:true},
+  ],
+  '2026-12-07': [
+    {t:'Team Lunch IN', s:'11:30', dur:30, cat:'org', central:true},
+    {t:'Ana | Boone 1:1', s:'14:30', dur:30, cat:'org'},
+  ],
+  '2026-12-12': [
+    {t:'Saturday Call Time', s:'15:30', dur:15, cat:'org', central:true},
+    {t:'*Saturday One Huddle* Everyone!', s:'16:30', dur:15, cat:'org', central:true},
+  ],
+  '2026-12-13': [
+    {t:'Sunday Call Time 7:15', s:'07:15', dur:15, cat:'org', central:true},
+  ],
   '2026-11-24': [
     {t:'Walk Through (shifted from Thu for Thanksgiving)', s:'14:00', dur:60, cat:'org', central:true},
     {t:'Mike/Boone 1:1 (shifted from Thu for Thanksgiving)', s:'15:00', dur:60, cat:'org', central:true},
@@ -593,13 +614,65 @@ const ONEOFF_BLOCKS = {
 // day's shape (not just an extra meeting) is different from the usual template for one occurrence.
 const DAY_OVERRIDES = {
   '2026-11-30': [
-    {t:'PLAN | Day', s:'09:00', dur:15, cat:'plan'},
+    {t:'Welcome Kyla!', s:'09:00', dur:15, cat:'org', central:true},
     {t:'MEET | PREP', s:'09:15', dur:30, cat:'team'},
     {t:'Team Meeting Locked In', s:'10:00', dur:60, cat:'org', central:true},
-    {t:'TEAM | Development', s:'11:15', dur:60, cat:'team'},
     {t:'ADMIN | Schedule', s:'13:00', dur:60, cat:'admin'},
+    {t:'Slide Run Through For Tomorrow- Tech Booth', s:'14:00', dur:30, cat:'org', central:true},
+    {t:'Ana | Boone 1:1', s:'14:30', dur:30, cat:'org'},
     {t:'Associate Development- Kirsten', s:'14:30', dur:60, cat:'org', central:true},
     {t:'🟢 OPEN | Flex', s:'15:30', dur:60, cat:'open'},
+  ],
+  '2026-12-01': [
+    {t:'PLAN | Day', s:'09:00', dur:15, cat:'plan'},
+    {t:'Grinch Slappers Wrap Around', s:'09:15', dur:30, cat:'org', central:true},
+    {t:'🛠️ BUILD | WKND', s:'09:45', dur:15, cat:'build'},
+    {t:'🛠️ BUILD | Socials', s:'11:00', dur:60, cat:'build'},
+    {t:'MEET | Known', s:'12:00', dur:60, cat:'team'},
+    {t:'ADMIN | PCO', s:'13:00', dur:15, cat:'admin', pco:true},
+    {t:'CONTENT | Plan', s:'13:15', dur:45, cat:'content'},
+    {t:'MEET | Known', s:'14:30', dur:30, cat:'team'},
+    {t:'SWITCH | Socials', s:'15:00', dur:30, cat:'org', central:true},
+    {t:'🧠 DREAM | Create', s:'15:30', dur:30, cat:'dream'},
+    {t:'Food Setup Elements', s:'16:00', dur:60, cat:'org', central:true},
+    {t:'Call Time EOY Celebration (doors 5:45)', s:'17:00', dur:30, cat:'org', central:true},
+    {t:'Volunteer End of Year Celebration', s:'18:00', dur:120, cat:'org', central:true},
+    {t:'Tear Down EOY Celebration', s:'20:00', dur:60, cat:'org', central:true},
+  ],
+  '2026-12-08': [
+    {t:'PLAN | Day', s:'09:00', dur:15, cat:'plan'},
+    {t:'🛠️ BUILD | WKND', s:'09:15', dur:60, cat:'build'},
+    {t:'🛠️ BUILD | Socials', s:'10:15', dur:30, cat:'build'},
+    {t:'Switch Worship Night', s:'10:45', dur:30, cat:'org', central:true},
+    {t:'🟢 OPEN | Flex', s:'11:15', dur:45, cat:'open'},
+    {t:'MEET | Known', s:'12:00', dur:60, cat:'team'},
+    {t:'ADMIN | PCO', s:'13:00', dur:15, cat:'admin', pco:true},
+    {t:'CONTENT | Plan', s:'13:15', dur:45, cat:'content'},
+    {t:'MEET | Known', s:'14:30', dur:30, cat:'team'},
+    {t:'SWITCH | Socials', s:'15:00', dur:30, cat:'org', central:true},
+    {t:'🧠 DREAM | Create', s:'15:30', dur:60, cat:'dream'},
+  ],
+  '2026-12-09': [
+    {t:'Family Time', s:'09:00', dur:180, cat:'family'},
+    {t:'Lunch and Leadership', s:'12:00', dur:60, cat:'org', central:true},
+    {t:'PLAN | Day', s:'13:00', dur:15, cat:'plan'},
+    {t:'🛠️ BUILD | Socials', s:'13:15', dur:45, cat:'build'},
+    {t:'Catch Up Boone & Megan', s:'14:00', dur:30, cat:'org', central:true},
+    {t:'ADMIN | Catch Up', s:'15:30', dur:60, cat:'admin'},
+    {t:'PREP | SWITCH', s:'16:30', dur:60, cat:'build'},
+    {t:'REHEARSAL | SWITCH', s:'17:30', dur:75, cat:'build'},
+    {t:'Josh In-Room Audition', s:'17:30', dur:5, cat:'team'},
+    {t:'SERVICE | SWITCH', s:'19:00', dur:90, cat:'build'},
+  ],
+  '2026-12-10': [
+    {t:'PLAN | Day', s:'09:00', dur:15, cat:'plan'},
+    {t:'🛠️ BUILD | SWITCH', s:'09:15', dur:60, cat:'build'},
+    {t:'🛠️ BUILD | Slides', s:'10:15', dur:60, cat:'build'},
+    {t:'PREP | Weekend', s:'11:15', dur:45, cat:'build'},
+    {t:"Celebrate Daniel's 5 Year!", s:'12:00', dur:120, cat:'org', central:true},
+    {t:'Walk Through', s:'14:00', dur:60, cat:'org', central:true},
+    {t:'BW/MA 1:1', s:'15:00', dur:60, cat:'org'},
+    {t:'ADMIN | PCO', s:'16:00', dur:15, cat:'admin', pco:true},
   ],
   '2026-11-26': [
     {t:'PLAN | Day', s:'09:00', dur:15, cat:'plan'},
